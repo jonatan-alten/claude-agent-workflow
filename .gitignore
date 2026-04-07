@@ -1,0 +1,21 @@
+# Node modules if installing via npm
+node_modules/
+
+# Temporary handoff files
+tmp/
+
+# IDE
+.vscode/*
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Claude Agent Flow: Start Architect Session",
+      "type": "shell",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "command": "echo",
+      "args": [
+        "Loading Architect (Claude Opus 4.6) session...\n\nIn Claude Code, use:\n  /skill multi-agent-architect-workflow\n\nOr load bootstrap manually:\n  @.claude-workflow/agents/bootstrap.md"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Claude Agent Flow: Create Frontend Handoff",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "mkdir -p tmp && TIMESTAMP=$(date +%Y%m%d-%H%M%S) && cp .claude-workflow/agents/handoff-architect-to-frontend.md tmp/frontend-handoff-$TIMESTAMP.md && echo \"Created: tmp/frontend-handoff-$TIMESTAMP.md\""
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Claude Agent Flow: Create QA Handoff",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "mkdir -p tmp && TIMESTAMP=$(date +%Y%m%d-%H%M%S) && cp .claude-workflow/agents/handoff-architect-to-qa.md tmp/qa-handoff-$TIMESTAMP.md && echo \"Created: tmp/qa-handoff-$TIMESTAMP.md\""
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
